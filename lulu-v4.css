@@ -311,3 +311,52 @@ footer.container{border-top:1px solid var(--line)}
 .resume-project-entry>p:not(.resume-project-signal){margin:7px 0!important;color:var(--muted);font-size:14px!important;line-height:1.6}
 .resume-project-entry small{display:block;font-size:12px;line-height:1.5}
 @media(max-width:700px){.resume-project-entry{padding:15px}.resume-project-entry .resume-project-signal{font-size:11.5px!important;letter-spacing:.055em}}
+
+/* Curated landing page: clear case-study entry points and a concise design note. */
+.selected-work{scroll-margin-top:110px}
+.selected-work .archive-heading{align-items:end}
+.selected-work .archive-heading p{font-size:16px;line-height:1.65;max-width:410px}
+.selected-work .minimal-project-grid{margin-top:30px}
+.selected-work .project-card{min-width:0}
+.selected-work .card-photo{overflow:hidden}
+.selected-work .card-photo img{object-position:center}
+.selected-work .card-body{padding:25px}
+.selected-work .card-body .eyebrow{margin-bottom:10px;font-size:12px;letter-spacing:.09em}
+.selected-work .card-body h3{font-size:clamp(22px,2vw,27px);line-height:1.25;letter-spacing:-.035em}
+.selected-work .card-body>p:not(.eyebrow){font-size:15px;line-height:1.65}
+.selected-work .card-bottom{gap:8px;flex-wrap:wrap;align-items:center}
+.selected-work .card-bottom a{text-decoration-thickness:1px;text-underline-offset:4px;font-weight:750}
+.selected-more{display:inline-flex;align-items:center;gap:12px;margin-top:24px;padding:10px 0;color:var(--green-deep);font-weight:800;text-decoration:none;border-bottom:1px solid currentColor}
+.site-design-note{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(300px,.9fr);gap:clamp(35px,6vw,90px);align-items:center;background:linear-gradient(130deg,#163c27,#0d2c20);color:#f8fbf3;padding:clamp(30px,5vw,64px);border-radius:30px}
+.site-design-note .eyebrow{color:#b9e586}
+.site-design-note h2{font-size:clamp(29px,3.4vw,47px);line-height:1.16;letter-spacing:-.05em}
+.site-design-note p:not(.eyebrow){max-width:630px;margin-top:18px;color:#d9e6d9;font-size:16px;line-height:1.75}
+.site-design-note .text-link{color:#d7f4b4;border-color:#88ae76;font-size:15px}
+.site-design-note ul{list-style:none;margin:0;padding:0;border-top:1px solid #ffffff4a}
+.site-design-note li{display:grid;grid-template-columns:36px 1fr;gap:20px;align-items:center;padding:18px 2px;border-bottom:1px solid #ffffff4a;font-size:16px;line-height:1.5}
+.site-design-note li strong{color:#b9e586;font-size:13px;letter-spacing:.08em}
+@media(max-width:950px){.site-design-note{grid-template-columns:1fr}.selected-work .archive-heading{display:block}.selected-work .archive-heading p{max-width:650px;margin-top:10px}}
+@media(max-width:700px){.site-design-note{padding:30px 24px;border-radius:24px}.site-design-note li{font-size:15px}.selected-work .card-body{padding:22px}.selected-work .card-bottom{padding-top:20px}}
+@media print{
+ .reveal-ready,.reveal-ready.is-visible{opacity:1!important;transform:none!important;transition:none!important}
+ .resume-sheet{break-inside:auto;font-size:13px;line-height:1.45}
+ .resume-sheet p,.resume-sheet small,.resume-sheet a{line-height:1.45}
+ .resume-columns{gap:22px}
+ .resume-columns h3{font-size:17px;margin:14px 0 8px}
+ .resume-entry{margin-bottom:10px}
+ .resume-entry p{font-size:12px!important;line-height:1.45!important}
+ .resume-entry small{font-size:11px!important}
+ .resume-project-intro{font-size:11px!important;margin-bottom:8px}
+ .resume-project-list{gap:6px}
+ .resume-project-entry{padding:9px 11px;break-inside:avoid-page}
+ .resume-project-entry b{font-size:12px}
+ .resume-project-entry .resume-project-signal{font-size:10px!important;margin-bottom:3px!important}
+ .resume-project-entry>p:not(.resume-project-signal){font-size:11px!important;margin:4px 0!important}
+ .resume-project-entry small{font-size:10px!important}
+ .resume-sheet .text-link{font-size:11px;margin-top:7px}
+ .resume-columns{display:block}
+ .resume-columns>div{width:100%}
+ .resume-entry{break-inside:avoid-page}
+ .resume-project-list{grid-template-columns:1fr 1fr}
+ .resume-sheet p,.resume-sheet small{font-size:12px}
+}
