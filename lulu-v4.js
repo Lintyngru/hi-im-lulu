@@ -99,23 +99,23 @@ if(academicTabs.length){
 const competitionTimeline=document.querySelector('[data-competition-list]');
 const competitionEras=[...document.querySelectorAll('[data-competition-era]')];
 if(competitionTimeline&&competitionEras.length){
- const [latest,...archiveEras]=competitionEras;
+ const [current,...archiveEras]=competitionEras;
  competitionEras.forEach(era=>{era.hidden=false;era.removeAttribute('role');era.removeAttribute('aria-labelledby');});
- latest.classList.add('is-latest');
+ current.classList.add('is-latest');
  const archiveEvents=archiveEras.flatMap(era=>[...era.querySelectorAll('.timeline-event')]);
- // These indexes follow the source archive order. Keep every earlier entry in exactly one topic.
+ // These indexes follow the source archive order. Keep every completed entry in exactly one topic.
  const topics=[
-  {id:'ai',indices:[4,6,8,9],zh:['AI 與快速原型','從學習、租屋到互動體驗，把想法做成能展示的服務。'],en:['AI & rapid prototypes','From learning to housing and interactive experiences, making ideas testable.']},
-  {id:'access',indices:[0,1,2,5,7,10],zh:['無障礙與公共服務','讓技術靠近真實使用情境，也讓更多人的需求被看見。'],en:['Accessibility & public service','Bringing technology closer to real use and making more needs visible.']},
-  {id:'business',indices:[11,12,13,14],zh:['品牌與商業提案','從消費者洞察出發，設計品牌、保險與服務接觸點。'],en:['Brand & business','Turning consumer insight into brand, insurance and service touchpoints.']},
-  {id:'explore',indices:[3],zh:['探索與挑戰','保留一次沒有獲獎，卻推動我重新釐清問題的經驗。'],en:['Exploration','A competition without an award that still sharpened how I frame a problem.']}
+  {id:'ai',indices:[3,7,8,10,12],zh:['AI 與快速原型','從開放資料、學習到互動體驗，把想法做成能展示的作品。'],en:['AI & rapid prototypes','Turning open data, learning and interactive ideas into work people can try.']},
+  {id:'access',indices:[2,4,5,9,11,13,14],zh:['無障礙與友善體驗','讓不同使用者更自主地取得資訊與使用服務。'],en:['Accessibility & inclusion','Making information and services easier to use independently.']},
+  {id:'social',indices:[0,1,6],zh:['社會議題與公共服務','從照護、工作經驗到政策，回應真實的協作問題。'],en:['Social issues & public service','Addressing real coordination problems in care, work and policy.']},
+  {id:'business',indices:[15,16,17,18],zh:['品牌與商業提案','從消費者洞察出發，設計品牌、保險與服務接觸點。'],en:['Brand & business','Turning consumer insight into brand, insurance and service touchpoints.']}
  ];
- if(archiveEvents.length===15){
+ if(archiveEvents.length===19){
   const archive=document.createElement('section');
   archive.className='competition-topic-archive';
   const heading=document.createElement('div');
   heading.className='topic-archive-heading';
-  heading.innerHTML=english?'<p class="eyebrow">EXPLORE BY THEME</p><h3>Choose a kind of problem.</h3><p>Each record keeps its date and result. The theme shows what I was trying to build.</p>':'<p class="eyebrow">EXPLORE BY THEME</p><h3>從感興趣的主題開始。</h3><p>每筆紀錄仍保留日期與結果；分類先呈現作品要解的問題。</p>';
+  heading.innerHTML=english?'<p class="eyebrow">COMPLETED WORK</p><h3>Choose a kind of problem.</h3><p>Every completed competition has a place here. Dates and results stay on the cards.</p>':'<p class="eyebrow">已完成的競賽</p><h3>從感興趣的主題開始。</h3><p>每項已完成的競賽都收在這裡，日期與結果留在作品卡片上。</p>';
   const tablist=document.createElement('div');
   tablist.className='competition-topic-tabs';
   tablist.setAttribute('role','tablist');
@@ -140,7 +140,7 @@ if(competitionTimeline&&competitionEras.length){
    panel.tabIndex=0;
    panel.hidden=index!==0;
    const panelHeader=document.createElement('header');
-   panelHeader.innerHTML=`<span>${english?'SELECTED WORK':'精選作品'}</span><h3>${title}</h3><p>${description}</p>`;
+   panelHeader.innerHTML=`<span>${english?'COMPLETED WORK':'已完成作品'}</span><h3>${title}</h3><p>${description}</p>`;
    const events=document.createElement('div');
    events.className='timeline-events';
    topic.indices.forEach(eventIndex=>events.append(archiveEvents[eventIndex]));
