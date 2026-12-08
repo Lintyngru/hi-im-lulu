@@ -102,29 +102,80 @@ if(competitionTimeline&&competitionEras.length){
  const [latest,...archiveEras]=competitionEras;
  competitionEras.forEach(era=>{era.hidden=false;era.removeAttribute('role');era.removeAttribute('aria-labelledby');});
  latest.classList.add('is-latest');
- const archive=document.createElement('section');
- archive.className='competition-year-archive';
- const heading=document.createElement('div');
- heading.className='year-archive-heading';
- heading.innerHTML=english?'<p class="eyebrow">YEARLY ARCHIVE</p><h3>Review the work by year.</h3><p>Open a year only when you want the full record.</p>':'<p class="eyebrow">YEARLY ARCHIVE</p><h3>按年份回顧成果。</h3><p>想看完整紀錄時，再展開那一年。</p>';
- archive.append(heading);
- const createYearDrawer=(year,description,eras,count)=>{
-  const drawer=document.createElement('details');
-  drawer.className='year-archive-drawer';
-  const summary=document.createElement('summary');
-  summary.innerHTML=`<span><strong>${year}</strong><small>${description}</small></span><b>${count}</b>`;
-  const body=document.createElement('div');
-  body.className='year-archive-body';
-  eras.forEach(era=>body.append(era));
-  drawer.append(summary,body);
-  return drawer;
- };
- archive.append(
-  createYearDrawer('2026',english?'AI, business and social innovation':'AI、商業與社會創新',archiveEras.slice(0,3),14),
-  createYearDrawer('2024',english?'The first brand-planning proposal':'第一次品牌企劃提案',archiveEras.slice(3),1)
- );
- competitionTimeline.append(archive);
- competitionTimeline.classList.add('is-tabbed','is-school-archive');
+ const archiveEvents=archiveEras.flatMap(era=>[...era.querySelectorAll('.timeline-event')]);
+ // These indexes follow the source archive order. Keep every earlier entry in exactly one topic.
+ const topics=[
+  {id:'ai',indices:[4,6,8,9],zh:['AI 與快速原型','從學習、租屋到互動體驗，把想法做成能展示的服務。'],en:['AI & rapid prototypes','From learning to housing and interactive experiences, making ideas testable.']},
+  {id:'access',indices:[0,1,2,5,7,10],zh:['無障礙與公共服務','讓技術靠近真實使用情境，也讓更多人的需求被看見。'],en:['Accessibility & public service','Bringing technology closer to real use and making more needs visible.']},
+  {id:'business',indices:[11,12,13,14],zh:['品牌與商業提案','從消費者洞察出發，設計品牌、保險與服務接觸點。'],en:['Brand & business','Turning consumer insight into brand, insurance and service touchpoints.']},
+  {id:'explore',indices:[3],zh:['探索與挑戰','保留一次沒有獲獎，卻推動我重新釐清問題的經驗。'],en:['Exploration','A competition without an award that still sharpened how I frame a problem.']}
+ ];
+ if(archiveEvents.length===15){
+  const archive=document.createElement('section');
+  archive.className='competition-topic-archive';
+  const heading=document.createElement('div');
+  heading.className='topic-archive-heading';
+  heading.innerHTML=english?'<p class="eyebrow">EXPLORE BY THEME</p><h3>Choose a kind of problem.</h3><p>Each record keeps its date and result. The theme shows what I was trying to build.</p>':'<p class="eyebrow">EXPLORE BY THEME</p><h3>從感興趣的主題開始。</h3><p>每筆紀錄仍保留日期與結果；分類先呈現作品要解的問題。</p>';
+  const tablist=document.createElement('div');
+  tablist.className='competition-topic-tabs';
+  tablist.setAttribute('role','tablist');
+  tablist.setAttribute('aria-label',english?'Competition themes':'競賽作品主題');
+  archive.append(heading,tablist);
+  const tabs=[];
+  const panels=[];
+  topics.forEach((topic,index)=>{
+   const [title,description]=topic[english?'en':'zh'];
+   const tab=document.createElement('button');
+   tab.type='button';
+   tab.id=`topic-tab-${topic.id}`;
+   tab.className='competition-topic-tab';
+   tab.setAttribute('role','tab');
+   tab.setAttribute('aria-controls',`topic-panel-${topic.id}`);
+   tab.innerHTML=`<span>${title}</span><small>${topic.indices.length} ${english?'projects':'項紀錄'}</small>`;
+   const panel=document.createElement('section');
+   panel.id=`topic-panel-${topic.id}`;
+   panel.className='timeline-era competition-topic-panel';
+   panel.setAttribute('role','tabpanel');
+   panel.setAttribute('aria-labelledby',tab.id);
+   panel.tabIndex=0;
+   panel.hidden=index!==0;
+   const panelHeader=document.createElement('header');
+   panelHeader.innerHTML=`<span>${english?'SELECTED WORK':'精選作品'}</span><h3>${title}</h3><p>${description}</p>`;
+   const events=document.createElement('div');
+   events.className='timeline-events';
+   topic.indices.forEach(eventIndex=>events.append(archiveEvents[eventIndex]));
+   panel.append(panelHeader,events);
+   tablist.append(tab);
+   archive.append(panel);
+   tabs.push(tab);
+   panels.push(panel);
+  });
+  const activate=(index,focus=false)=>{
+   tabs.forEach((tab,tabIndex)=>{
+    const selected=tabIndex===index;
+    tab.setAttribute('aria-selected',String(selected));
+    tab.tabIndex=selected?0:-1;
+    panels[tabIndex].hidden=!selected;
+   });
+   if(focus)tabs[index].focus();
+  };
+  tabs.forEach((tab,index)=>{
+   tab.addEventListener('click',()=>activate(index));
+   tab.addEventListener('keydown',event=>{
+    let next=index;
+    if(event.key==='ArrowRight'||event.key==='ArrowDown')next=(index+1)%tabs.length;
+    else if(event.key==='ArrowLeft'||event.key==='ArrowUp')next=(index-1+tabs.length)%tabs.length;
+    else if(event.key==='Home')next=0;
+    else if(event.key==='End')next=tabs.length-1;
+    else return;
+    event.preventDefault();activate(next,true);
+   });
+  });
+  activate(0);
+  archiveEras.forEach(era=>era.remove());
+  competitionTimeline.append(archive);
+  competitionTimeline.classList.add('is-tabbed','is-topic-archive');
+ }
 }
 
 // 2026.11 — subtle, accessible page motion

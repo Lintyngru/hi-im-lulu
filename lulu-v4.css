@@ -360,3 +360,25 @@ footer.container{border-top:1px solid var(--line)}
  .resume-project-list{grid-template-columns:1fr 1fr}
  .resume-sheet p,.resume-sheet small{font-size:12px}
 }
+
+/* Topic-led competition archive replaces the old year drawers. */
+.competition-topic-archive{margin-top:clamp(54px,8vw,88px);border-top:1px solid var(--line);padding-top:clamp(30px,5vw,52px)}
+.topic-archive-heading{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,390px);column-gap:40px;align-items:end}
+.topic-archive-heading .eyebrow{grid-column:1/-1}
+.topic-archive-heading h3{font-size:clamp(30px,3.5vw,46px);line-height:1.15;letter-spacing:-.045em}
+.topic-archive-heading>p:last-child{color:var(--muted);font-size:16px;line-height:1.65}
+.competition-topic-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:26px}
+.competition-topic-tab{display:flex;flex-direction:column;justify-content:space-between;gap:15px;min-height:104px;padding:17px 19px;text-align:left;border:1px solid var(--line);border-radius:16px;background:#fff;color:var(--green-deep);font:inherit;cursor:pointer;transition:background .2s,border-color .2s,transform .2s}
+.competition-topic-tab:hover{border-color:var(--green);transform:translateY(-2px)}
+.competition-topic-tab[aria-selected=true]{background:var(--green-deep);border-color:var(--green-deep);color:#fff}
+.competition-topic-tab span{font-size:17px;font-weight:800;line-height:1.35}
+.competition-topic-tab small{font-size:13px;line-height:1.2;color:var(--muted)}
+.competition-topic-tab[aria-selected=true] small{color:#cde3c0}
+.competition-timeline.is-topic-archive .competition-topic-panel{padding-top:26px}
+.competition-timeline.is-topic-archive .competition-topic-panel[hidden]{display:none!important}
+.competition-timeline.is-topic-archive .competition-topic-panel>header{padding-bottom:15px}
+.competition-timeline.is-topic-archive .competition-topic-panel>header h3{font-size:26px}
+.competition-timeline.is-topic-archive .competition-topic-panel .timeline-events{margin-top:18px}
+@media(max-width:900px){.competition-topic-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}.topic-archive-heading{grid-template-columns:1fr}.topic-archive-heading>p:last-child{margin-top:10px;max-width:620px}}
+@media(max-width:700px){.competition-topic-tabs{gap:8px}.competition-topic-tab{min-height:88px;padding:14px}.competition-topic-tab span{font-size:15px}.competition-topic-tab small{font-size:12px}.competition-timeline.is-topic-archive .competition-topic-panel .timeline-events{grid-template-columns:1fr}.competition-timeline.is-topic-archive .competition-topic-panel .event-copy{min-height:0}.competition-timeline.is-topic-archive .competition-topic-panel .event-copy p{display:block;font-size:14px;line-height:1.55}.competition-timeline.is-topic-archive .competition-topic-panel .event-meta{flex-direction:row;align-items:center}.competition-timeline.is-topic-archive .competition-topic-panel .event-meta>span:last-child{font-size:11px}}
+@media(prefers-reduced-motion:reduce){.competition-topic-tab{transition:none}}
